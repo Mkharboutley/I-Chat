@@ -520,12 +520,13 @@ async def generate_agora_token(
         # Calculate expiration timestamp
         expiration_time_in_seconds = int((datetime.utcnow() + timedelta(seconds=request.expireTime)).timestamp())
         
-        # Generate RTC token
+        # Generate RTC token - convert UUID to integer hash for Agora
+        uid_int = abs(hash(request.uid)) % (2**31)  # Convert UUID to positive 32-bit integer
         token = RtcTokenBuilder.buildTokenWithUid(
             AGORA_APP_ID,
             AGORA_APP_CERTIFICATE,
             request.channelName,
-            int(request.uid),
+            uid_int,
             request.role,
             expiration_time_in_seconds
         )
