@@ -124,6 +124,48 @@ class Contact(BaseModel):
     is_blocked: bool = False
     added_at: datetime = Field(default_factory=datetime.utcnow)
 
+# Video Calling Models
+class TokenRequest(BaseModel):
+    channelName: str
+    uid: str
+    role: int = 1  # 1 for host, 2 for audience
+    expireTime: int = 3600
+
+class CallInvitation(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    from_user_id: str
+    to_user_id: str
+    channel_name: str
+    call_type: str = "video"  # video, audio
+    status: str = "pending"  # pending, accepted, declined, cancelled, timeout
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    expires_at: datetime = Field(default_factory=lambda: datetime.utcnow() + timedelta(seconds=30))
+
+class CallSession(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    channel_name: str
+    participants: List[str] = Field(default_factory=list)
+    max_participants: int = 4
+    call_type: str = "video"
+    features: List[str] = Field(default_factory=lambda: ["video", "audio", "screen_share", "translation"])
+    is_recording: bool = False
+    translation_enabled: bool = False
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    ended_at: Optional[datetime] = None
+
+class InviteToCallRequest(BaseModel):
+    to_user_id: str
+    call_type: str = "video"
+
+class JoinCallRequest(BaseModel):
+    channel_name: str
+
+class TranslationRequest(BaseModel):
+    channel_name: str
+    source_language: str = "en"
+    target_languages: List[str] = Field(default_factory=lambda: ["es", "fr", "de"])
+    enable_transcription: bool = True
+
 # Utility functions
 def hash_password(password: str) -> str:
     return pwd_context.hash(password)
