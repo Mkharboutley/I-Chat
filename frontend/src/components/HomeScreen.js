@@ -335,14 +335,24 @@ const HomeScreen = () => {
 
       {/* New Chat Modal */}
       {showNewChatModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50">
-          <div className="bg-white w-full max-w-md max-h-96 rounded-t-2xl safe-area-bottom">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50" onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            setShowNewChatModal(false);
+            setSearchQuery('');
+            setSearchResults([]);
+          }
+        }}>
+          <div className="bg-white w-full max-w-md max-h-96 rounded-t-2xl safe-area-bottom" onClick={(e) => e.stopPropagation()}>
             <div className="p-4 border-b border-gray-200">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-semibold">New Chat</h3>
                 <button
-                  onClick={() => setShowNewChatModal(false)}
-                  className="text-gray-400 hover:text-gray-600"
+                  onClick={() => {
+                    setShowNewChatModal(false);
+                    setSearchQuery('');
+                    setSearchResults([]);
+                  }}
+                  className="text-gray-400 hover:text-gray-600 text-2xl"
                 >
                   ×
                 </button>
@@ -356,6 +366,7 @@ const HomeScreen = () => {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                    autoFocus
                   />
                 </div>
               </div>
@@ -372,10 +383,11 @@ const HomeScreen = () => {
                 </div>
               ) : (
                 searchResults.map((searchUser) => (
-                  <div
+                  <button
                     key={searchUser.id}
                     onClick={() => handleStartChat(searchUser.id)}
-                    className="px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 cursor-pointer"
+                    disabled={searchLoading}
+                    className="w-full px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 cursor-pointer transition-colors disabled:opacity-50"
                   >
                     <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
                       {searchUser.avatar ? (
@@ -390,11 +402,11 @@ const HomeScreen = () => {
                         </span>
                       )}
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 text-left">
                       <h4 className="text-sm font-medium text-gray-900">{searchUser.name}</h4>
                       <p className="text-xs text-gray-500">{searchUser.email}</p>
                     </div>
-                  </div>
+                  </button>
                 ))
               )}
             </div>
