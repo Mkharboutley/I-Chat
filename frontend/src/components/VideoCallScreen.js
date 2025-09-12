@@ -30,7 +30,7 @@ import {
   MoreVertical,
   UserPlus,
   Languages,
-  Record,
+  Circle,
   Maximize,
   Minimize,
   Volume2,
