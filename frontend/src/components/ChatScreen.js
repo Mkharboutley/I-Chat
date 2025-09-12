@@ -295,14 +295,22 @@ const ChatScreen = () => {
           </div>
           
           <div className="flex items-center space-x-2">
-            <button className="p-2 rounded-full hover:bg-emerald-700 transition-colors">
-              <Phone className="w-5 h-5" />
+            <button 
+              onClick={startAudioCall}
+              disabled={callLoading}
+              className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors disabled:opacity-50"
+            >
+              <Phone className="w-5 h-5 text-white" />
             </button>
-            <button className="p-2 rounded-full hover:bg-emerald-700 transition-colors">
-              <Video className="w-5 h-5" />
+            <button 
+              onClick={startVideoCall}
+              disabled={callLoading}
+              className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors disabled:opacity-50"
+            >
+              <Video className="w-5 h-5 text-white" />
             </button>
-            <button className="p-2 rounded-full hover:bg-emerald-700 transition-colors">
-              <MoreVertical className="w-5 h-5" />
+            <button className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors">
+              <MoreVertical className="w-5 h-5 text-white" />
             </button>
           </div>
         </div>
