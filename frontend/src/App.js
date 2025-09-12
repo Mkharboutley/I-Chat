@@ -15,7 +15,6 @@ import VideoCallScreen from './components/VideoCallScreen';
 // Context
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ChatProvider } from './context/ChatContext';
-import { ThemeProvider } from './context/ThemeContext';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
