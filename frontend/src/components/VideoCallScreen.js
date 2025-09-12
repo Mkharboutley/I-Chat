@@ -533,7 +533,7 @@ const VideoCallInterface = ({
                     : 'bg-gray-700 hover:bg-gray-600'
                 }`}
               >
-                <Record className="w-6 h-6 text-white" />
+                <Circle className={`w-6 h-6 text-white ${isRecording ? 'fill-current' : ''}`} />
               </button>
 
               {/* Fullscreen */}
