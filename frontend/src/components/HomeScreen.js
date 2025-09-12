@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useChat } from '../context/ChatContext';
+import { useTheme } from '../context/ThemeContext';
 import { toast } from 'sonner';
 import { 
   MessageCircle, 
@@ -13,7 +14,9 @@ import {
   Users, 
   Bookmark,
   Camera,
-  Edit3
+  Edit3,
+  Moon,
+  Sun
 } from 'lucide-react';
 
 const HomeScreen = () => {
