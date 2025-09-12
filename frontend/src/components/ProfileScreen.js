@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { toast } from 'sonner';
 import { 
   ArrowLeft, 
@@ -16,9 +17,11 @@ import {
   Phone,
   Globe,
   Moon,
+  Sun,
   Lock,
   Eye,
-  UserX
+  UserX,
+  Palette
 } from 'lucide-react';
 
 const ProfileScreen = () => {
