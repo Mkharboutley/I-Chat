@@ -107,16 +107,13 @@ class CommunicationAppTester:
         """Test user login"""
         print("\n=== Testing User Login ===")
         
-        # Get timestamp for consistent email
-        timestamp = datetime.now().strftime("%H%M%S")
-        
         success, response = self.run_test(
             "Login User 1",
             "POST",
             "auth/login",
             200,
             data={
-                "email": f"john{timestamp}@example.com",
+                "email": f"john{self.timestamp}@example.com",
                 "password": "password123"
             }
         )
