@@ -6,6 +6,7 @@ import { Eye, EyeOff, Mail, User, Lock, MessageCircle, Moon, Sun } from 'lucide-
 
 const AuthScreen = () => {
   const { login, register } = useAuth();
+  const { toggleTheme, isDark } = useTheme();
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
