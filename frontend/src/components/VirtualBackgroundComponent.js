@@ -232,7 +232,7 @@ const VirtualBackgroundComponent = ({ localCameraTrack, onClose }) => {
                     )}
                     {background.type === 'blur' && (
                       <div className="text-center">
-                        <Blur className="w-6 h-6 mx-auto mb-1 text-white" />
+                        <Circle className="w-6 h-6 mx-auto mb-1 text-white" />
                       </div>
                     )}
                     {background.type === 'color' && (
