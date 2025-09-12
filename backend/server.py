@@ -506,6 +506,368 @@ async def add_contact(
     
     return {"message": "Contact added successfully"}
 
+# Video Calling Routes
+# In-memory storage for active calls and invitations (use Redis in production)
+active_calls: Dict[str, Dict] = {}
+active_invitations: Dict[str, Dict] = {}
+
+@api_router.post("/generate-agora-token")
+async def generate_agora_token(
+    request: TokenRequest,
+    current_user: User = Depends(get_current_user)
+):
+    try:
+        # Calculate expiration timestamp
+        expiration_time_in_seconds = int((datetime.utcnow() + timedelta(seconds=request.expireTime)).timestamp())
+        
+        # Generate RTC token
+        token = RtcTokenBuilder.buildTokenWithUid(
+            AGORA_APP_ID,
+            AGORA_APP_CERTIFICATE,
+            request.channelName,
+            int(request.uid),
+            request.role,
+            expiration_time_in_seconds
+        )
+        
+        return {
+            "token": token,
+            "appId": AGORA_APP_ID,
+            "channelName": request.channelName,
+            "uid": request.uid,
+            "expireTime": expiration_time_in_seconds
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Token generation failed: {str(e)}")
+
+@api_router.post("/invite-to-call")
+async def invite_to_call(
+    request: InviteToCallRequest,
+    current_user: User = Depends(get_current_user)
+):
+    try:
+        # Check if target user exists
+        target_user = await db.users.find_one({"id": request.to_user_id})
+        if not target_user:
+            raise HTTPException(status_code=404, detail="User not found")
+        
+        # Generate unique channel name
+        channel_name = f"call_{current_user.id}_{request.to_user_id}_{int(datetime.utcnow().timestamp())}"
+        
+        # Create invitation
+        invitation = CallInvitation(
+            from_user_id=current_user.id,
+            to_user_id=request.to_user_id,
+            channel_name=channel_name,
+            call_type=request.call_type
+        )
+        
+        # Store invitation
+        invitation_dict = invitation.dict()
+        await db.call_invitations.insert_one(invitation_dict)
+        active_invitations[invitation.id] = invitation_dict
+        
+        # Set up timeout cleanup
+        asyncio.create_task(cleanup_invitation_after_timeout(invitation.id))
+        
+        return {
+            "invitation_id": invitation.id,
+            "channel_name": channel_name,
+            "message": "Invitation sent successfully"
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to send invitation: {str(e)}")
+
+async def cleanup_invitation_after_timeout(invitation_id: str):
+    await asyncio.sleep(30)  # 30 second timeout
+    
+    if invitation_id in active_invitations:
+        invitation = active_invitations[invitation_id]
+        if invitation["status"] == "pending":
+            invitation["status"] = "timeout"
+            await db.call_invitations.update_one(
+                {"id": invitation_id},
+                {"$set": {"status": "timeout"}}
+            )
+        del active_invitations[invitation_id]
+
+@api_router.get("/call-invitations")
+async def get_call_invitations(current_user: User = Depends(get_current_user)):
+    try:
+        # Get pending invitations for current user
+        invitations = await db.call_invitations.find({
+            "to_user_id": current_user.id,
+            "status": "pending",
+            "expires_at": {"$gt": datetime.utcnow()}
+        }).to_list(10)
+        
+        # Get sender info for each invitation
+        for invitation in invitations:
+            if "_id" in invitation:
+                del invitation["_id"]
+            sender = await db.users.find_one({"id": invitation["from_user_id"]})
+            if sender:
+                if "_id" in sender:
+                    del sender["_id"]
+                invitation["from_user"] = UserProfile(**sender)
+        
+        return invitations
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get invitations: {str(e)}")
+
+@api_router.post("/respond-to-call/{invitation_id}")
+async def respond_to_call(
+    invitation_id: str,
+    response: str,  # "accept" or "decline"
+    current_user: User = Depends(get_current_user)
+):
+    try:
+        # Get invitation
+        invitation = await db.call_invitations.find_one({"id": invitation_id})
+        if not invitation:
+            raise HTTPException(status_code=404, detail="Invitation not found")
+        
+        if invitation["to_user_id"] != current_user.id:
+            raise HTTPException(status_code=403, detail="Not authorized")
+        
+        if invitation["status"] != "pending":
+            raise HTTPException(status_code=400, detail="Invitation no longer active")
+        
+        # Update invitation status
+        await db.call_invitations.update_one(
+            {"id": invitation_id},
+            {"$set": {"status": response.lower()}}
+        )
+        
+        if response.lower() == "accept":
+            # Create call session
+            call_session = CallSession(
+                channel_name=invitation["channel_name"],
+                participants=[invitation["from_user_id"], current_user.id],
+                call_type=invitation["call_type"]
+            )
+            
+            call_dict = call_session.dict()
+            await db.call_sessions.insert_one(call_dict)
+            active_calls[call_session.channel_name] = call_dict
+            
+            # Generate tokens for both users
+            from_user_token = RtcTokenBuilder.buildTokenWithUid(
+                AGORA_APP_ID,
+                AGORA_APP_CERTIFICATE,
+                invitation["channel_name"],
+                int(invitation["from_user_id"]),
+                1,  # Host role
+                int((datetime.utcnow() + timedelta(hours=1)).timestamp())
+            )
+            
+            to_user_token = RtcTokenBuilder.buildTokenWithUid(
+                AGORA_APP_ID,
+                AGORA_APP_CERTIFICATE,
+                invitation["channel_name"],
+                int(current_user.id),
+                1,  # Host role
+                int((datetime.utcnow() + timedelta(hours=1)).timestamp())
+            )
+            
+            return {
+                "status": "accepted",
+                "channel_name": invitation["channel_name"],
+                "call_session_id": call_session.id,
+                "tokens": {
+                    invitation["from_user_id"]: from_user_token,
+                    current_user.id: to_user_token
+                },
+                "app_id": AGORA_APP_ID
+            }
+        else:
+            return {"status": "declined"}
+            
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to respond to invitation: {str(e)}")
+
+@api_router.post("/join-call")
+async def join_call(
+    request: JoinCallRequest,
+    current_user: User = Depends(get_current_user)
+):
+    try:
+        # Check if call exists
+        if request.channel_name not in active_calls:
+            raise HTTPException(status_code=404, detail="Call not found")
+        
+        call = active_calls[request.channel_name]
+        
+        # Check if call is full
+        if len(call["participants"]) >= call["max_participants"]:
+            raise HTTPException(status_code=400, detail="Call is full")
+        
+        # Add user to call if not already present
+        if current_user.id not in call["participants"]:
+            call["participants"].append(current_user.id)
+            await db.call_sessions.update_one(
+                {"channel_name": request.channel_name},
+                {"$push": {"participants": current_user.id}}
+            )
+        
+        # Generate token for user
+        token = RtcTokenBuilder.buildTokenWithUid(
+            AGORA_APP_ID,
+            AGORA_APP_CERTIFICATE,
+            request.channel_name,
+            int(current_user.id),
+            1,  # Host role
+            int((datetime.utcnow() + timedelta(hours=1)).timestamp())
+        )
+        
+        return {
+            "token": token,
+            "app_id": AGORA_APP_ID,
+            "channel_name": request.channel_name,
+            "uid": current_user.id,
+            "participants": call["participants"],
+            "call_features": call["features"]
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to join call: {str(e)}")
+
+@api_router.post("/leave-call/{channel_name}")
+async def leave_call(
+    channel_name: str,
+    current_user: User = Depends(get_current_user)
+):
+    try:
+        if channel_name in active_calls:
+            call = active_calls[channel_name]
+            if current_user.id in call["participants"]:
+                call["participants"].remove(current_user.id)
+                
+                # Update database
+                await db.call_sessions.update_one(
+                    {"channel_name": channel_name},
+                    {"$pull": {"participants": current_user.id}}
+                )
+                
+                # End call if no participants left
+                if len(call["participants"]) == 0:
+                    call["ended_at"] = datetime.utcnow().isoformat()
+                    await db.call_sessions.update_one(
+                        {"channel_name": channel_name},
+                        {"$set": {"ended_at": datetime.utcnow()}}
+                    )
+                    del active_calls[channel_name]
+        
+        return {"message": "Left call successfully"}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to leave call: {str(e)}")
+
+@api_router.get("/active-calls")
+async def get_active_calls(current_user: User = Depends(get_current_user)):
+    try:
+        # Get calls where user is a participant
+        user_calls = []
+        for channel_name, call in active_calls.items():
+            if current_user.id in call["participants"]:
+                # Get other participants info
+                other_participants = []
+                for participant_id in call["participants"]:
+                    if participant_id != current_user.id:
+                        participant = await db.users.find_one({"id": participant_id})
+                        if participant:
+                            if "_id" in participant:
+                                del participant["_id"]
+                            other_participants.append(UserProfile(**participant))
+                
+                call_info = {
+                    **call,
+                    "other_participants": other_participants
+                }
+                user_calls.append(call_info)
+        
+        return user_calls
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get active calls: {str(e)}")
+
+@api_router.post("/enable-translation/{channel_name}")
+async def enable_translation(
+    channel_name: str,
+    request: TranslationRequest,
+    current_user: User = Depends(get_current_user)
+):
+    try:
+        if channel_name not in active_calls:
+            raise HTTPException(status_code=404, detail="Call not found")
+        
+        call = active_calls[channel_name]
+        if current_user.id not in call["participants"]:
+            raise HTTPException(status_code=403, detail="Not a participant in this call")
+        
+        # Enable translation for the call
+        call["translation_enabled"] = True
+        call["translation_config"] = {
+            "source_language": request.source_language,
+            "target_languages": request.target_languages,
+            "enable_transcription": request.enable_transcription
+        }
+        
+        # Update database
+        await db.call_sessions.update_one(
+            {"channel_name": channel_name},
+            {"$set": {
+                "translation_enabled": True,
+                "translation_config": call["translation_config"]
+            }}
+        )
+        
+        return {
+            "message": "Translation enabled successfully",
+            "config": call["translation_config"]
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to enable translation: {str(e)}")
+
+@api_router.post("/start-recording/{channel_name}")
+async def start_recording(
+    channel_name: str,
+    current_user: User = Depends(get_current_user)
+):
+    try:
+        if channel_name not in active_calls:
+            raise HTTPException(status_code=404, detail="Call not found")
+        
+        call = active_calls[channel_name]
+        if current_user.id not in call["participants"]:
+            raise HTTPException(status_code=403, detail="Not a participant in this call")
+        
+        # Mark call as recording
+        call["is_recording"] = True
+        call["recording_started_by"] = current_user.id
+        call["recording_started_at"] = datetime.utcnow().isoformat()
+        
+        # Update database
+        await db.call_sessions.update_one(
+            {"channel_name": channel_name},
+            {"$set": {
+                "is_recording": True,
+                "recording_started_by": current_user.id,
+                "recording_started_at": datetime.utcnow()
+            }}
+        )
+        
+        return {
+            "message": "Recording started successfully",
+            "recording_id": f"rec_{channel_name}_{int(datetime.utcnow().timestamp())}"
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to start recording: {str(e)}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
