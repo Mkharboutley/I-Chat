@@ -79,6 +79,10 @@ function AppContent() {
           path="/profile" 
           element={user ? <ProfileScreen /> : <Navigate to="/" replace />} 
         />
+        <Route 
+          path="/video-call/:channelName" 
+          element={user ? <VideoCallScreen /> : <Navigate to="/" replace />} 
+        />
       </Routes>
       <Toaster 
         position="top-center" 
