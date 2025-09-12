@@ -37,6 +37,15 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 SECRET_KEY = os.environ.get('SECRET_KEY', 'your-secret-key-here')
 ALGORITHM = "HS256"
 
+# Agora configuration
+AGORA_APP_ID = os.environ.get('AGORA_APP_ID')
+AGORA_APP_CERTIFICATE = os.environ.get('AGORA_APP_CERTIFICATE')
+
+if not all([AGORA_APP_ID, AGORA_APP_CERTIFICATE]):
+    raise ValueError("Missing required Agora credentials")
+
+print(f"✅ Agora configured with App ID: {AGORA_APP_ID[:8]}...")
+
 # Models
 class UserRegistration(BaseModel):
     name: str
