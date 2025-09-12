@@ -2,11 +2,6 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-/* CSS Variables for Dynamic Theming */
-:root {
-  /* Colors will be set dynamically by ThemeContext */
-}
-
 /* Global Styles for PWA */
 * {
   box-sizing: border-box;
@@ -20,24 +15,11 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   height: 100%;
   overflow: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Theme-aware body styles */
-.theme-dark body {
-  background: var(--color-primary);
-  color: var(--color-textPrimary);
-}
-
-.theme-light body {
-  background: var(--color-primary);
-  color: var(--color-textPrimary);
 }
 
 #root {
   height: 100vh;
   overflow: hidden;
-  background: var(--color-primary);
 }
 
 /* Prevent zoom on iOS */
@@ -45,14 +27,14 @@ input, textarea, select {
   font-size: 16px !important;
 }
 
-/* Luxurious Custom Scrollbar */
+/* Custom scrollbar */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -60,70 +42,69 @@ input, textarea, select {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 3px;
-  transition: background-color 0.3s ease;
+  background-color: #cbd5e1;
+  border-radius: 2px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--color-borderHeavy);
+  background-color: #94a3b8;
 }
 
-/* Premium Message Animations */
+/* Message animations */
 @keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(20px) scale(0.95);
+    transform: translateX(20px);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
   }
 }
 
 @keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateX(-20px) scale(0.95);
+    transform: translateX(-20px);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
   }
 }
 
 .message-sent {
-  animation: slideInRight 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: slideInRight 0.3s ease-out;
 }
 
 .message-received {
-  animation: slideInLeft 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: slideInLeft 0.3s ease-out;
 }
 
-/* Premium Emoji Reaction Animations */
+/* Emoji reaction animations */
 @keyframes bounceIn {
   0% {
     opacity: 0;
-    transform: scale(0.3) rotate(-10deg);
+    transform: scale(0.3);
   }
   50% {
     opacity: 1;
-    transform: scale(1.1) rotate(5deg);
+    transform: scale(1.05);
   }
   70% {
-    transform: scale(0.95) rotate(-2deg);
+    transform: scale(0.9);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
 }
 
 .emoji-reaction {
-  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  animation: bounceIn 0.4s ease-out;
 }
 
-/* Luxurious Story Ring Animation */
+/* Story ring animation */
 @keyframes storyRing {
   0% {
     transform: rotate(0deg);
@@ -134,28 +115,26 @@ input, textarea, select {
 }
 
 .story-ring {
-  background: var(--color-storyRing);
-  border-radius: 50%;
-  padding: 3px;
+  background: conic-gradient(from 0deg, #10b981, #3b82f6, #8b5cf6, #f59e0b, #10b981);
 }
 
 .story-ring-animated {
-  animation: storyRing 3s linear infinite;
+  animation: storyRing 2s linear infinite;
 }
 
-/* Premium Loading Animation */
+/* Loading states */
 .loading-dots {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 
 .loading-dots span {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
-  background: var(--color-accent);
-  animation: loadingDots 1.6s infinite ease-in-out both;
+  background-color: #94a3b8;
+  animation: loadingDots 1.4s infinite ease-in-out both;
 }
 
 .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
@@ -163,12 +142,10 @@ input, textarea, select {
 
 @keyframes loadingDots {
   0%, 80%, 100% {
-    transform: scale(0.8);
-    opacity: 0.5;
+    transform: scale(0);
   }
   40% {
-    transform: scale(1.2);
-    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -207,174 +184,78 @@ input, textarea, select {
   }
 }
 
-/* Premium Status Indicators */
+/* Status indicator */
 .status-online {
-  background: var(--color-online);
-  box-shadow: 0 0 0 3px var(--color-primary), 0 0 12px var(--color-online);
+  background-color: #10b981;
+  box-shadow: 0 0 0 2px white;
 }
 
 .status-offline {
-  background: var(--color-offline);
-  box-shadow: 0 0 0 3px var(--color-primary);
+  background-color: #6b7280;
+  box-shadow: 0 0 0 2px white;
 }
 
-/* Luxurious Chat Bubble Styles */
+/* Chat bubble styles */
 .chat-bubble-sent {
-  background: var(--color-messageSent);
-  border-radius: 20px 20px 6px 20px;
-  box-shadow: var(--color-shadowLight);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 18px 18px 4px 18px;
 }
 
 .chat-bubble-received {
-  background: var(--color-messageReceived);
-  border-radius: 20px 20px 20px 6px;
-  box-shadow: var(--color-shadowLight);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--color-border);
-}
-
-.chat-bubble-sent:hover,
-.chat-bubble-received:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--color-shadow);
-  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-/* Premium Button Styles */
-.btn-primary {
-  background: var(--color-gradient);
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-weight: 600;
-  padding: 12px 24px;
-  box-shadow: var(--color-shadowLight);
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--color-shadow);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-  box-shadow: var(--color-shadowLight);
-}
-
-/* Premium Input Styles */
-.input-primary {
-  background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: 12px;
-  color: var(--color-textPrimary);
-  padding: 12px 16px;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.input-primary:focus {
-  outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
-  transform: translateY(-1px);
-}
-
-.input-primary::placeholder {
-  color: var(--color-textMuted);
-}
-
-/* Premium Card Styles */
-.card-primary {
-  background: var(--color-elevated);
-  border-radius: 16px;
-  box-shadow: var(--color-shadow);
-  border: 1px solid var(--color-border);
-  backdrop-filter: blur(20px);
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.card-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--color-shadowHeavy);
-}
-
-/* Theme Toggle Animation */
-.theme-toggle {
-  position: relative;
-  width: 60px;
-  height: 32px;
-  background: var(--color-surface);
-  border-radius: 16px;
-  border: 2px solid var(--color-border);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.theme-toggle::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 24px;
-  height: 24px;
-  background: var(--color-gradient);
-  border-radius: 50%;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
-}
-
-.theme-toggle.dark::before {
-  transform: translateX(26px);
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px 18px 18px 4px;
 }
 
 /* Haptic feedback simulation */
 .haptic-light {
-  transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 0.1s ease;
 }
 
 .haptic-light:active {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 
 /* Voice message waveform */
 .waveform {
   display: flex;
   align-items: center;
-  gap: 2px;
-  height: 32px;
+  gap: 1px;
+  height: 24px;
 }
 
 .waveform-bar {
-  width: 3px;
-  background: currentColor;
-  border-radius: 2px;
-  transition: height 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  width: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
+  transition: height 0.1s ease;
+}
+
+/* Hide default appearance for custom components */
+input[type="file"] {
+  display: none;
 }
 
 /* Custom focus styles */
 .focus-ring:focus {
   outline: none;
-  box-shadow: 0 0 0 3px var(--color-accent), 0 0 0 6px rgba(99, 102, 241, 0.1);
-  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
 }
 
 /* Smooth transitions */
 .transition-smooth {
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-/* Premium gradient text */
-.gradient-text {
-  background: var(--color-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-weight: 700;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Mobile-specific improvements */
 @media (max-width: 768px) {
+  /* Prevent zoom on input focus */
+  input, textarea, select {
+    transform-origin: left top;
+    font-size: 16px !important;
+  }
+  
   /* Better touch targets */
   .touch-friendly {
     min-height: 48px;
@@ -389,53 +270,13 @@ input, textarea, select {
 
 /* PWA specific styles */
 @media (display-mode: standalone) {
+  /* Styles for when app is installed as PWA */
   .pwa-only {
     display: block;
   }
   
+  /* Hide browser UI elements */
   .browser-only {
     display: none;
   }
-}
-
-/* Premium backdrop blur effects */
-.backdrop-blur {
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-}
-
-/* Premium glassmorphism effect */
-.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.theme-dark .glass {
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Premium notification styles */
-.notification-enter {
-  opacity: 0;
-  transform: translateY(-50px) scale(0.95);
-}
-
-.notification-enter-active {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.notification-exit {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.notification-exit-active {
-  opacity: 0;
-  transform: translateY(-50px) scale(0.95);
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
