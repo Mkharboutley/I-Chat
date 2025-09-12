@@ -122,46 +122,49 @@ function App() {
 
   return (
     <Router>
-      <AuthProvider>
-        <ChatProvider>
-          <AppContent />
-          
-          {/* PWA Install Banner */}
-          {deferredPrompt && (
-            <div className="fixed bottom-4 left-4 right-4 z-50 md:left-auto md:right-4 md:w-80">
-              <div className="bg-white rounded-lg shadow-lg p-4 border border-gray-200">
-                <div className="flex items-center space-x-3">
-                  <div className="flex-shrink-0">
-                    <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                      </svg>
+      <ThemeProvider>
+        <AuthProvider>
+          <ChatProvider>
+            <AppContent />
+            
+            {/* PWA Install Banner */}
+            {deferredPrompt && (
+              <div className="fixed bottom-4 left-4 right-4 z-50 md:left-auto md:right-4 md:w-80">
+                <div className="card-primary p-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="flex-shrink-0">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{background: 'var(--color-gradient)'}}>
+                        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-900">Install ChatApp</p>
-                    <p className="text-xs text-gray-500">Get the full app experience</p>
-                  </div>
-                  <div className="flex space-x-2">
-                    <button
-                      onClick={() => setDeferredPrompt(null)}
-                      className="text-xs text-gray-400 hover:text-gray-600"
-                    >
-                      Later
-                    </button>
-                    <button
-                      onClick={handleInstallClick}
-                      className="text-xs bg-emerald-500 text-white px-3 py-1 rounded-md hover:bg-emerald-600"
-                    >
-                      Install
-                    </button>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium" style={{color: 'var(--color-textPrimary)'}}>Install ChatApp</p>
+                      <p className="text-xs" style={{color: 'var(--color-textMuted)'}}>Get the full app experience</p>
+                    </div>
+                    <div className="flex space-x-2">
+                      <button
+                        onClick={() => setDeferredPrompt(null)}
+                        className="text-xs hover:opacity-70 transition-opacity"
+                        style={{color: 'var(--color-textMuted)'}}
+                      >
+                        Later
+                      </button>
+                      <button
+                        onClick={handleInstallClick}
+                        className="btn-primary text-xs px-3 py-1 rounded-md"
+                      >
+                        Install
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          )}
-        </ChatProvider>
-      </AuthProvider>
+            )}
+          </ChatProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </Router>
   );
 }
