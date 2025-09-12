@@ -788,7 +788,15 @@ async def get_active_calls(current_user: User = Depends(get_current_user)):
                             other_participants.append(UserProfile(**participant))
                 
                 call_info = {
-                    **call,
+                    "id": call.get("id"),
+                    "channel_name": call.get("channel_name"),
+                    "participants": call.get("participants", []),
+                    "max_participants": call.get("max_participants", 4),
+                    "call_type": call.get("call_type", "video"),
+                    "features": call.get("features", []),
+                    "is_recording": call.get("is_recording", False),
+                    "translation_enabled": call.get("translation_enabled", False),
+                    "created_at": call.get("created_at"),
                     "other_participants": other_participants
                 }
                 user_calls.append(call_info)
