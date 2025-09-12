@@ -61,6 +61,9 @@ class CommunicationAppTester:
         """Test user registration for two users"""
         print("\n=== Testing User Registration ===")
         
+        # Use timestamp to ensure unique emails
+        timestamp = datetime.now().strftime("%H%M%S")
+        
         # Register first user
         success1, response1 = self.run_test(
             "Register User 1",
@@ -69,7 +72,7 @@ class CommunicationAppTester:
             200,
             data={
                 "name": "John Doe",
-                "email": "john@example.com",
+                "email": f"john{timestamp}@example.com",
                 "password": "password123"
             }
         )
