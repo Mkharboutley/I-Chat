@@ -2,7 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useChat } from '../context/ChatContext';
+import { useTheme } from '../context/ThemeContext';
 import { toast } from 'sonner';
+import axios from 'axios';
 import { 
   ArrowLeft, 
   Phone, 
@@ -18,8 +20,13 @@ import {
   Heart,
   ThumbsUp,
   Laugh,
-  MessageCircle
+  MessageCircle,
+  PhoneCall,
+  VideoIcon
 } from 'lucide-react';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const ChatScreen = () => {
   const { chatId } = useParams();
