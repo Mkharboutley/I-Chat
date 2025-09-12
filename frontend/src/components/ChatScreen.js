@@ -535,6 +535,72 @@ const ChatScreen = () => {
           </div>
         </div>
       )}
+      
+      {/* Incoming Call Modal */}
+      {incomingCall && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 backdrop-blur-sm flex items-center justify-center z-50">
+          <div className="card-primary w-full max-w-sm m-4 text-center">
+            <div className="p-6">
+              {/* Caller info */}
+              <div className="mb-6">
+                <div 
+                  className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                  style={{background: 'var(--color-surface)'}}
+                >
+                  {incomingCall.from_user?.avatar ? (
+                    <img 
+                      src={incomingCall.from_user.avatar} 
+                      alt={incomingCall.from_user.name} 
+                      className="w-full h-full rounded-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-2xl font-semibold" style={{color: 'var(--color-accent)'}}>
+                      {incomingCall.from_user?.name?.charAt(0)?.toUpperCase()}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-xl font-bold mb-2" style={{color: 'var(--color-textPrimary)'}}>
+                  {incomingCall.from_user?.name}
+                </h3>
+                <p className="flex items-center justify-center space-x-2" style={{color: 'var(--color-textSecondary)'}}>
+                  {incomingCall.call_type === 'video' ? (
+                    <>
+                      <Video className="w-4 h-4" />
+                      <span>Incoming video call</span>
+                    </>
+                  ) : (
+                    <>
+                      <Phone className="w-4 h-4" />
+                      <span>Incoming audio call</span>
+                    </>
+                  )}
+                </p>
+              </div>
+              
+              {/* Call actions */}
+              <div className="flex items-center justify-center space-x-6">
+                <button
+                  onClick={() => handleCallInvitation(false)}
+                  className="w-16 h-16 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center transition-colors"
+                >
+                  <Phone className="w-6 h-6 text-white transform rotate-135" />
+                </button>
+                
+                <button
+                  onClick={() => handleCallInvitation(true)}
+                  className="w-16 h-16 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center transition-colors"
+                >
+                  {incomingCall.call_type === 'video' ? (
+                    <Video className="w-6 h-6 text-white" />
+                  ) : (
+                    <Phone className="w-6 h-6 text-white" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
