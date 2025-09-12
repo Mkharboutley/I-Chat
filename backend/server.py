@@ -731,7 +731,7 @@ async def join_call(
             "token": token,
             "app_id": AGORA_APP_ID,
             "channel_name": request.channel_name,
-            "uid": current_user.id,
+            "uid": user_uid,  # Return the integer UID
             "participants": call["participants"],
             "call_features": call["features"]
         }
