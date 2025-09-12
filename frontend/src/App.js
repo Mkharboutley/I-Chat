@@ -10,6 +10,7 @@ import HomeScreen from './components/HomeScreen';
 import ChatScreen from './components/ChatScreen';
 import ProfileScreen from './components/ProfileScreen';
 import StoriesScreen from './components/StoriesScreen';
+import VideoCallScreen from './components/VideoCallScreen';
 
 // Context
 import { AuthProvider, useAuth } from './context/AuthContext';
