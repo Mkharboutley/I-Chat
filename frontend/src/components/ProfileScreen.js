@@ -27,6 +27,7 @@ import {
 const ProfileScreen = () => {
   const navigate = useNavigate();
   const { user, logout, updateProfile } = useAuth();
+  const { toggleTheme, isDark } = useTheme();
   const [editMode, setEditMode] = useState(false);
   const [editData, setEditData] = useState({
     name: user?.name || '',
