@@ -308,7 +308,14 @@ async def get_messages(
         "chat_id": chat_id
     }).sort("created_at", -1).skip(skip).limit(limit).to_list(limit)
     
-    return [Message(**msg) for msg in reversed(messages)]
+    # Remove MongoDB ObjectIds from messages
+    cleaned_messages = []
+    for msg in messages:
+        if "_id" in msg:
+            del msg["_id"]
+        cleaned_messages.append(Message(**msg))
+    
+    return list(reversed(cleaned_messages))
 
 @api_router.post("/messages")
 async def send_message(
