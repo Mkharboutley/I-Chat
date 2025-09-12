@@ -23,6 +23,7 @@ const HomeScreen = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const { chats, loading, fetchChats, deleteChat, searchUsers, addContact, createChat } = useChat();
+  const { toggleTheme, isDark } = useTheme();
   
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearch, setShowSearch] = useState(false);
