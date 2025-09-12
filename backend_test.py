@@ -15,6 +15,7 @@ class CommunicationAppTester:
         self.story_id = None
         self.tests_run = 0
         self.tests_passed = 0
+        self.timestamp = datetime.now().strftime("%H%M%S")  # Store timestamp for consistent emails
 
     def run_test(self, name, method, endpoint, expected_status, data=None, token=None):
         """Run a single API test"""
