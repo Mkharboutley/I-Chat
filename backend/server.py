@@ -393,7 +393,14 @@ async def get_stories(current_user: User = Depends(get_current_user)):
         "expires_at": {"$gt": datetime.utcnow()}
     }).sort("created_at", -1).to_list(100)
     
-    return [Story(**story) for story in stories]
+    # Remove MongoDB ObjectIds from stories
+    cleaned_stories = []
+    for story in stories:
+        if "_id" in story:
+            del story["_id"]
+        cleaned_stories.append(Story(**story))
+    
+    return cleaned_stories
 
 @api_router.post("/stories")
 async def create_story(
