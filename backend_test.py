@@ -106,19 +106,24 @@ class CommunicationAppTester:
         """Test user login"""
         print("\n=== Testing User Login ===")
         
+        # Get timestamp for consistent email
+        timestamp = datetime.now().strftime("%H%M%S")
+        
         success, response = self.run_test(
             "Login User 1",
             "POST",
             "auth/login",
             200,
             data={
-                "email": "john@example.com",
+                "email": f"john{timestamp}@example.com",
                 "password": "password123"
             }
         )
         
+        # Update token1 with login token (in case registration token expired)
         if success and 'access_token' in response:
-            print("Login successful, token received")
+            self.token1 = response['access_token']
+            print("Login successful, token updated")
         
         return success
 
