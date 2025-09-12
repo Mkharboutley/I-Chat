@@ -179,7 +179,7 @@ class VideoCallTester:
             "POST",
             f"respond-to-call/{self.invitation_id}",
             200,
-            data={"response": "accept"},
+            params={"response": "accept"},
             token=self.token2
         )
         
