@@ -60,6 +60,12 @@ const ProfileScreen = () => {
 
   const menuItems = [
     {
+      icon: Palette,
+      title: 'Theme',
+      description: `Switch to ${isDark ? 'light' : 'dark'} mode`,
+      action: toggleTheme
+    },
+    {
       icon: Bell,
       title: 'Notifications',
       description: 'Manage your notification preferences',
@@ -70,12 +76,6 @@ const ProfileScreen = () => {
       title: 'Privacy & Security',
       description: 'Control your privacy settings',
       action: () => toast.info('Privacy settings - Coming soon!')
-    },
-    {
-      icon: Moon,
-      title: 'Appearance',
-      description: 'Choose your theme preference',
-      action: () => toast.info('Theme settings - Coming soon!')
     },
     {
       icon: Globe,
