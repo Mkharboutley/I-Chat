@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { useTheme } from '../context/ThemeContext';
-import { X, Palette, Blur, Image, Trash2, Upload } from 'lucide-react';
+import { X, Palette, Circle, Image, Trash2, Upload } from 'lucide-react';
 import VirtualBackgroundExtension from 'agora-extension-virtual-background';
 import AgoraRTC from 'agora-rtc-sdk-ng';
 
