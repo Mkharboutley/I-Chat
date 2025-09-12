@@ -32,7 +32,6 @@ const ChatScreen = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { chats, messages, fetchMessages, sendMessage, reactToMessage } = useChat();
-  const { isDark } = useTheme();
   
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
