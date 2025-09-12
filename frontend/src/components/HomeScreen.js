@@ -117,54 +117,47 @@ const HomeScreen = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col" style={{background: 'var(--color-primary)'}}>
+    <div className="h-screen bg-white flex flex-col">
       {/* Header */}
-      <div className="safe-area-top" style={{background: 'var(--color-gradient)'}}>
-        <div className="px-4 py-4">
+      <div className="bg-emerald-600 text-white safe-area-top">
+        <div className="px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <h1 className="text-2xl font-bold text-white">ChatApp</h1>
+              <h1 className="text-xl font-semibold">ChatApp</h1>
             </div>
             <div className="flex items-center space-x-2">
               <button
-                onClick={toggleTheme}
-                className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
-                title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-              >
-                {isDark ? <Sun className="w-5 h-5 text-white" /> : <Moon className="w-5 h-5 text-white" />}
-              </button>
-              <button
                 onClick={() => setShowSearch(!showSearch)}
-                className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+                className="p-2 rounded-full hover:bg-emerald-700 transition-colors"
               >
-                <Search className="w-5 h-5 text-white" />
+                <Search className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setShowNewChatModal(true)}
-                className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+                className="p-2 rounded-full hover:bg-emerald-700 transition-colors"
               >
-                <Plus className="w-5 h-5 text-white" />
+                <Plus className="w-5 h-5" />
               </button>
               <button
                 onClick={() => navigate('/profile')}
-                className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+                className="p-2 rounded-full hover:bg-emerald-700 transition-colors"
               >
-                <MoreVertical className="w-5 h-5 text-white" />
+                <MoreVertical className="w-5 h-5" />
               </button>
             </div>
           </div>
           
           {/* Search Bar */}
           {showSearch && (
-            <div className="mt-4">
+            <div className="mt-3">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white text-opacity-60" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-emerald-200" />
                 <input
                   type="text"
                   placeholder="Search chats..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-white bg-opacity-10 text-white placeholder-white placeholder-opacity-60 rounded-xl focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-30 backdrop-blur-lg border border-white border-opacity-20"
+                  className="w-full pl-10 pr-4 py-2 bg-emerald-700 text-white placeholder-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-300"
                 />
               </div>
             </div>
@@ -173,104 +166,81 @@ const HomeScreen = () => {
       </div>
 
       {/* Stories Section */}
-      <div className="card-primary mx-4 mt-4 p-4">
-        <div className="flex items-center space-x-4 overflow-x-auto">
-          {/* My Story */}
-          <div className="flex-shrink-0 flex flex-col items-center space-y-2">
-            <div className="relative">
-              <div 
-                className="w-16 h-16 rounded-full flex items-center justify-center border-2"
-                style={{
-                  background: 'var(--color-surface)',
-                  borderColor: 'var(--color-border)'
-                }}
-              >
-                {user?.avatar ? (
-                  <img 
-                    src={user.avatar} 
-                    alt="My Story" 
-                    className="w-full h-full rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full rounded-full flex items-center justify-center" style={{background: 'var(--color-accent)'}}>
-                    <span className="text-white font-semibold text-sm">
-                      {getInitials(user?.name || '')}
-                    </span>
-                  </div>
-                )}
+      <div className="bg-white border-b border-gray-100">
+        <div className="px-4 py-3">
+          <div className="flex items-center space-x-4 overflow-x-auto">
+            {/* My Story */}
+            <div className="flex-shrink-0 flex flex-col items-center space-y-1">
+              <div className="relative">
+                <div className="w-14 h-14 bg-gray-200 rounded-full flex items-center justify-center border-2 border-gray-300">
+                  {user?.avatar ? (
+                    <img 
+                      src={user.avatar} 
+                      alt="My Story" 
+                      className="w-full h-full rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full rounded-full bg-emerald-100 flex items-center justify-center">
+                      <span className="text-emerald-600 font-semibold text-sm">
+                        {getInitials(user?.name || '')}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <button 
+                  onClick={() => navigate('/stories')}
+                  className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center border-2 border-white"
+                >
+                  <Plus className="w-3 h-3 text-white" />
+                </button>
               </div>
-              <button 
-                onClick={() => navigate('/stories')}
-                className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center border-2"
-                style={{
-                  background: 'var(--color-success)',
-                  borderColor: 'var(--color-primary)'
-                }}
-              >
-                <Plus className="w-3 h-3 text-white" />
-              </button>
+              <span className="text-xs text-gray-600 text-center">My Story</span>
             </div>
-            <span className="text-xs text-center" style={{color: 'var(--color-textSecondary)'}}>My Story</span>
+            
+            {/* Other Stories */}
+            {[1, 2, 3, 4].map((story) => (
+              <div key={story} className="flex-shrink-0 flex flex-col items-center space-y-1">
+                <div className="w-14 h-14 rounded-full p-0.5 story-ring">
+                  <div className="w-full h-full bg-gray-300 rounded-full"></div>
+                </div>
+                <span className="text-xs text-gray-600 text-center">Story {story}</span>
+              </div>
+            ))}
           </div>
-          
-          {/* Other Stories Placeholder */}
-          {[1, 2, 3, 4].map((story) => (
-            <div key={story} className="flex-shrink-0 flex flex-col items-center space-y-2">
-              <div className="story-ring w-16 h-16">
-                <div 
-                  className="w-full h-full rounded-full"
-                  style={{background: 'var(--color-surface)'}}
-                ></div>
-              </div>
-              <span className="text-xs text-center" style={{color: 'var(--color-textSecondary)'}}>Story {story}</span>
-            </div>
-          ))}
         </div>
       </div>
 
       {/* Chat List */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar mt-4">
+      <div className="flex-1 overflow-y-auto custom-scrollbar">
         {loading ? (
           <div className="flex items-center justify-center h-32">
-            <div className="loading-dots">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-500"></div>
           </div>
         ) : chats.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-64 px-4">
-            <div 
-              className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
-              style={{background: 'var(--color-surface)'}}
-            >
-              <MessageCircle className="w-10 h-10" style={{color: 'var(--color-textMuted)'}} />
-            </div>
-            <h3 className="text-xl font-semibold mb-2" style={{color: 'var(--color-textPrimary)'}}>No chats yet</h3>
-            <p className="text-center mb-6" style={{color: 'var(--color-textSecondary)'}}>
+            <MessageCircle className="w-16 h-16 text-gray-300 mb-4" />
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No chats yet</h3>
+            <p className="text-gray-500 text-center mb-6">
               Start a conversation by tapping the + button above
             </p>
             <button
               onClick={() => setShowNewChatModal(true)}
-              className="btn-primary px-8 py-3 rounded-full"
+              className="bg-emerald-500 text-white px-6 py-2 rounded-full hover:bg-emerald-600 transition-colors"
             >
               Start chatting
             </button>
           </div>
         ) : (
-          <div className="px-4 space-y-2">
+          <div className="divide-y divide-gray-100">
             {chats.map((chat) => (
               <div
                 key={chat.id}
                 onClick={() => handleChatClick(chat)}
-                className="p-4 flex items-center space-x-4 rounded-xl cursor-pointer transition-all duration-200 hover:scale-[1.02] card-primary group"
+                className="px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 cursor-pointer transition-colors active:bg-gray-100"
               >
                 {/* Avatar */}
                 <div className="relative flex-shrink-0">
-                  <div 
-                    className="w-14 h-14 rounded-full flex items-center justify-center"
-                    style={{background: 'var(--color-surface)'}}
-                  >
+                  <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
                     {chat.other_user?.avatar ? (
                       <img 
                         src={chat.other_user.avatar} 
@@ -278,42 +248,39 @@ const HomeScreen = () => {
                         className="w-full h-full rounded-full object-cover"
                       />
                     ) : (
-                      <span className="font-semibold" style={{color: 'var(--color-accent)'}}>
+                      <span className="text-gray-600 font-medium text-sm">
                         {getInitials(chat.other_user?.name || '')}
                       </span>
                     )}
                   </div>
                   {/* Online Status */}
                   {chat.other_user?.is_online && (
-                    <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full status-online"></div>
+                    <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
                   )}
                 </div>
 
                 {/* Chat Info */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-base font-semibold truncate" style={{color: 'var(--color-textPrimary)'}}>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-medium text-gray-900 truncate">
                       {chat.other_user?.name || 'Unknown User'}
                     </h3>
-                    <span className="text-xs" style={{color: 'var(--color-textMuted)'}}>
+                    <span className="text-xs text-gray-500">
                       {formatTime(chat.last_message_time)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <p className="text-sm truncate" style={{color: 'var(--color-textSecondary)'}}>
+                    <p className="text-sm text-gray-500 truncate">
                       {chat.last_message || 'No messages yet'}
                     </p>
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-1">
                       {chat.unread_count > 0 && (
-                        <span 
-                          className="text-xs rounded-full px-2 py-1 min-w-[20px] text-center text-white font-medium"
-                          style={{background: 'var(--color-accent)'}}
-                        >
+                        <span className="bg-emerald-500 text-white text-xs rounded-full px-2 py-0.5 min-w-[20px] text-center">
                           {chat.unread_count > 99 ? '99+' : chat.unread_count}
                         </span>
                       )}
                       {chat.is_muted && (
-                        <div className="w-4 h-4" style={{color: 'var(--color-textMuted)'}}>
+                        <div className="w-4 h-4 text-gray-400">
                           <svg fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.737L4.446 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.446l3.937-3.737z" clipRule="evenodd" />
                             <path d="M17.293 13.293a1 1 0 001.414 1.414l-2-2a1 1 0 00-1.414-1.414l2 2z" />
@@ -325,12 +292,12 @@ const HomeScreen = () => {
                   </div>
                 </div>
 
-                {/* Menu Button */}
+                {/* Long Press Menu */}
                 <button
                   onClick={(e) => handleDeleteChat(chat.id, e)}
-                  className="opacity-0 group-hover:opacity-100 p-2 rounded-full transition-all hover:bg-red-500 hover:bg-opacity-10"
+                  className="opacity-0 group-hover:opacity-100 p-1 rounded-full hover:bg-gray-200 transition-all"
                 >
-                  <MoreVertical className="w-4 h-4" style={{color: 'var(--color-textMuted)'}} />
+                  <MoreVertical className="w-4 h-4 text-gray-400" />
                 </button>
               </div>
             ))}
@@ -339,30 +306,28 @@ const HomeScreen = () => {
       </div>
 
       {/* Bottom Navigation */}
-      <div className="safe-area-bottom card-primary mx-4 mb-4 rounded-2xl">
-        <div className="flex justify-around py-3">
-          <button className="flex flex-col items-center py-2 px-4 rounded-xl transition-colors" style={{color: 'var(--color-accent)'}}>
-            <MessageCircle className="w-6 h-6" />
-            <span className="text-xs mt-1 font-medium">Chats</span>
+      <div className="bg-white border-t border-gray-200 safe-area-bottom">
+        <div className="flex justify-around py-2">
+          <button className="flex flex-col items-center py-2 px-4 text-emerald-600">
+            <MessageCircle className="w-5 h-5" />
+            <span className="text-xs mt-1">Chats</span>
           </button>
           <button 
             onClick={() => navigate('/stories')}
-            className="flex flex-col items-center py-2 px-4 rounded-xl transition-colors hover:bg-opacity-10"
-            style={{color: 'var(--color-textMuted)'}}
+            className="flex flex-col items-center py-2 px-4 text-gray-400"
           >
-            <Camera className="w-6 h-6" />
+            <Camera className="w-5 h-5" />
             <span className="text-xs mt-1">Stories</span>
           </button>
-          <button className="flex flex-col items-center py-2 px-4 rounded-xl transition-colors hover:bg-opacity-10" style={{color: 'var(--color-textMuted)'}}>
-            <Users className="w-6 h-6" />
+          <button className="flex flex-col items-center py-2 px-4 text-gray-400">
+            <Users className="w-5 h-5" />
             <span className="text-xs mt-1">Contacts</span>
           </button>
           <button 
             onClick={() => navigate('/profile')}
-            className="flex flex-col items-center py-2 px-4 rounded-xl transition-colors hover:bg-opacity-10"
-            style={{color: 'var(--color-textMuted)'}}
+            className="flex flex-col items-center py-2 px-4 text-gray-400"
           >
-            <Settings className="w-6 h-6" />
+            <Settings className="w-5 h-5" />
             <span className="text-xs mt-1">Settings</span>
           </button>
         </div>
@@ -370,64 +335,51 @@ const HomeScreen = () => {
 
       {/* New Chat Modal */}
       {showNewChatModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-end justify-center z-50" onClick={(e) => {
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50" onClick={(e) => {
           if (e.target === e.currentTarget) {
             setShowNewChatModal(false);
             setSearchQuery('');
             setSearchResults([]);
           }
         }}>
-          <div className="card-primary w-full max-w-md max-h-96 rounded-t-3xl safe-area-bottom" onClick={(e) => e.stopPropagation()}>
-            <div className="p-6 border-b" style={{borderColor: 'var(--color-border)'}}>
+          <div className="bg-white w-full max-w-md max-h-96 rounded-t-2xl safe-area-bottom" onClick={(e) => e.stopPropagation()}>
+            <div className="p-4 border-b border-gray-200">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold" style={{color: 'var(--color-textPrimary)'}}>New Chat</h3>
+                <h3 className="text-lg font-semibold">New Chat</h3>
                 <button
                   onClick={() => {
                     setShowNewChatModal(false);
                     setSearchQuery('');
                     setSearchResults([]);
                   }}
-                  className="text-3xl font-light hover:opacity-70 transition-opacity"
-                  style={{color: 'var(--color-textMuted)'}}
+                  className="text-gray-400 hover:text-gray-600 text-2xl"
                 >
                   ×
                 </button>
               </div>
-              <div className="mt-4">
+              <div className="mt-3">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5" style={{color: 'var(--color-textMuted)'}} />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
                     type="text"
                     placeholder="Search users by name or email..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="input-primary w-full pl-12 pr-4 py-4"
+                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
                     autoFocus
                   />
                 </div>
               </div>
             </div>
             
-            <div className="max-h-64 overflow-y-auto custom-scrollbar">
+            <div className="max-h-64 overflow-y-auto">
               {searchLoading ? (
                 <div className="flex items-center justify-center h-20">
-                  <div className="loading-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-emerald-500"></div>
                 </div>
               ) : searchResults.length === 0 ? (
-                <div className="text-center py-12">
-                  <div 
-                    className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-                    style={{background: 'var(--color-surface)'}}
-                  >
-                    <Search className="w-8 h-8" style={{color: 'var(--color-textMuted)'}} />
-                  </div>
-                  <p style={{color: 'var(--color-textMuted)'}}>
-                    {searchQuery.length > 2 ? 'No users found' : 'Start typing to search users'}
-                  </p>
+                <div className="text-center py-8 text-gray-500">
+                  {searchQuery.length > 2 ? 'No users found' : 'Start typing to search users'}
                 </div>
               ) : (
                 <div className="p-2">
@@ -436,17 +388,9 @@ const HomeScreen = () => {
                       key={searchUser.id}
                       onClick={() => handleStartChat(searchUser.id)}
                       disabled={searchLoading}
-                      className="w-full p-4 flex items-center space-x-4 hover:bg-opacity-50 cursor-pointer transition-all duration-200 disabled:opacity-50 rounded-xl"
-                      style={{
-                        ':hover': {
-                          background: 'var(--color-messageHover)'
-                        }
-                      }}
+                      className="w-full p-4 flex items-center space-x-4 hover:bg-gray-50 cursor-pointer transition-all duration-200 disabled:opacity-50 rounded-xl"
                     >
-                      <div 
-                        className="w-12 h-12 rounded-full flex items-center justify-center"
-                        style={{background: 'var(--color-surface)'}}
-                      >
+                      <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
                         {searchUser.avatar ? (
                           <img 
                             src={searchUser.avatar} 
@@ -454,18 +398,14 @@ const HomeScreen = () => {
                             className="w-full h-full rounded-full object-cover"
                           />
                         ) : (
-                          <span className="font-semibold" style={{color: 'var(--color-accent)'}}>
+                          <span className="text-gray-600 font-medium text-sm">
                             {getInitials(searchUser.name)}
                           </span>
                         )}
                       </div>
                       <div className="flex-1 text-left">
-                        <h4 className="font-semibold" style={{color: 'var(--color-textPrimary)'}}>
-                          {searchUser.name}
-                        </h4>
-                        <p className="text-sm" style={{color: 'var(--color-textSecondary)'}}>
-                          {searchUser.email}
-                        </p>
+                        <h4 className="text-sm font-medium text-gray-900">{searchUser.name}</h4>
+                        <p className="text-xs text-gray-500">{searchUser.email}</p>
                       </div>
                     </button>
                   ))}
