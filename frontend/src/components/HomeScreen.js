@@ -373,79 +373,106 @@ const HomeScreen = () => {
 
       {/* New Chat Modal */}
       {showNewChatModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50" onClick={(e) => {
+        <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-end justify-center z-50" onClick={(e) => {
           if (e.target === e.currentTarget) {
             setShowNewChatModal(false);
             setSearchQuery('');
             setSearchResults([]);
           }
         }}>
-          <div className="bg-white w-full max-w-md max-h-96 rounded-t-2xl safe-area-bottom" onClick={(e) => e.stopPropagation()}>
-            <div className="p-4 border-b border-gray-200">
+          <div className="card-primary w-full max-w-md max-h-96 rounded-t-3xl safe-area-bottom" onClick={(e) => e.stopPropagation()}>
+            <div className="p-6 border-b" style={{borderColor: 'var(--color-border)'}}>
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold">New Chat</h3>
+                <h3 className="text-xl font-bold" style={{color: 'var(--color-textPrimary)'}}>New Chat</h3>
                 <button
                   onClick={() => {
                     setShowNewChatModal(false);
                     setSearchQuery('');
                     setSearchResults([]);
                   }}
-                  className="text-gray-400 hover:text-gray-600 text-2xl"
+                  className="text-3xl font-light hover:opacity-70 transition-opacity"
+                  style={{color: 'var(--color-textMuted)'}}
                 >
                   ×
                 </button>
               </div>
-              <div className="mt-3">
+              <div className="mt-4">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5" style={{color: 'var(--color-textMuted)'}} />
                   <input
                     type="text"
                     placeholder="Search users by name or email..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                    className="input-primary w-full pl-12 pr-4 py-4"
                     autoFocus
                   />
                 </div>
               </div>
             </div>
             
-            <div className="max-h-64 overflow-y-auto">
+            <div className="max-h-64 overflow-y-auto custom-scrollbar">
               {searchLoading ? (
                 <div className="flex items-center justify-center h-20">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-emerald-500"></div>
+                  <div className="loading-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
                 </div>
               ) : searchResults.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
-                  {searchQuery.length > 2 ? 'No users found' : 'Start typing to search users'}
+                <div className="text-center py-12">
+                  <div 
+                    className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+                    style={{background: 'var(--color-surface)'}}
+                  >
+                    <Search className="w-8 h-8" style={{color: 'var(--color-textMuted)'}} />
+                  </div>
+                  <p style={{color: 'var(--color-textMuted)'}}>
+                    {searchQuery.length > 2 ? 'No users found' : 'Start typing to search users'}
+                  </p>
                 </div>
               ) : (
-                searchResults.map((searchUser) => (
-                  <button
-                    key={searchUser.id}
-                    onClick={() => handleStartChat(searchUser.id)}
-                    disabled={searchLoading}
-                    className="w-full px-4 py-3 flex items-center space-x-3 hover:bg-gray-50 cursor-pointer transition-colors disabled:opacity-50"
-                  >
-                    <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
-                      {searchUser.avatar ? (
-                        <img 
-                          src={searchUser.avatar} 
-                          alt={searchUser.name} 
-                          className="w-full h-full rounded-full object-cover"
-                        />
-                      ) : (
-                        <span className="text-gray-600 font-medium text-sm">
-                          {getInitials(searchUser.name)}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex-1 text-left">
-                      <h4 className="text-sm font-medium text-gray-900">{searchUser.name}</h4>
-                      <p className="text-xs text-gray-500">{searchUser.email}</p>
-                    </div>
-                  </button>
-                ))
+                <div className="p-2">
+                  {searchResults.map((searchUser) => (
+                    <button
+                      key={searchUser.id}
+                      onClick={() => handleStartChat(searchUser.id)}
+                      disabled={searchLoading}
+                      className="w-full p-4 flex items-center space-x-4 hover:bg-opacity-50 cursor-pointer transition-all duration-200 disabled:opacity-50 rounded-xl"
+                      style={{
+                        ':hover': {
+                          background: 'var(--color-messageHover)'
+                        }
+                      }}
+                    >
+                      <div 
+                        className="w-12 h-12 rounded-full flex items-center justify-center"
+                        style={{background: 'var(--color-surface)'}}
+                      >
+                        {searchUser.avatar ? (
+                          <img 
+                            src={searchUser.avatar} 
+                            alt={searchUser.name} 
+                            className="w-full h-full rounded-full object-cover"
+                          />
+                        ) : (
+                          <span className="font-semibold" style={{color: 'var(--color-accent)'}}>
+                            {getInitials(searchUser.name)}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex-1 text-left">
+                        <h4 className="font-semibold" style={{color: 'var(--color-textPrimary)'}}>
+                          {searchUser.name}
+                        </h4>
+                        <p className="text-sm" style={{color: 'var(--color-textSecondary)'}}>
+                          {searchUser.email}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
               )}
             </div>
           </div>
