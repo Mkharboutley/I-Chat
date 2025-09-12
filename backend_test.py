@@ -252,7 +252,7 @@ class CommunicationAppTester:
                 "POST",
                 f"messages/{self.message_id}/react",
                 200,
-                data={"emoji": "👍"},
+                params={"emoji": "👍"},
                 token=self.token2
             )
         
