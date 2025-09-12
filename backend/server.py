@@ -535,7 +535,7 @@ async def generate_agora_token(
             "token": token,
             "appId": AGORA_APP_ID,
             "channelName": request.channelName,
-            "uid": request.uid,
+            "uid": uid_int,  # Return the integer UID
             "expireTime": expiration_time_in_seconds
         }
     except Exception as e:
