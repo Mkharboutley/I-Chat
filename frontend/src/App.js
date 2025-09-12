@@ -56,7 +56,7 @@ function AppContent() {
   }
 
   return (
-    <div className="h-screen overflow-hidden" style={{background: 'var(--color-primary)'}}>
+    <div className="h-screen overflow-hidden bg-gray-50">
       <Routes>
         <Route 
           path="/" 
@@ -91,9 +91,6 @@ function AppContent() {
         toastOptions={{
           style: {
             fontSize: '14px',
-            background: 'var(--color-elevated)',
-            color: 'var(--color-textPrimary)',
-            border: '1px solid var(--color-border)',
           },
         }}
       />
