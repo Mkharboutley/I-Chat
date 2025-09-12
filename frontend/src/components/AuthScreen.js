@@ -47,72 +47,41 @@ const AuthScreen = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative" style={{
-      background: isDark 
-        ? 'linear-gradient(135deg, #0F0F0F 0%, #1A1A1A 50%, #252525 100%)' 
-        : 'linear-gradient(135deg, #F9FAFB 0%, #FFFFFF 50%, #F3F4F6 100%)'
-    }}>
-      {/* Theme Toggle */}
-      <div className="absolute top-6 right-6 z-10">
-        <button
-          onClick={toggleTheme}
-          className="p-3 rounded-full transition-all duration-300 backdrop-blur-lg"
-          style={{
-            background: 'var(--color-surface)',
-            border: '1px solid var(--color-border)',
-            color: 'var(--color-textPrimary)'
-          }}
-        >
-          {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-        </button>
-      </div>
-
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Logo/Icon */}
-        <div className="flex justify-center mb-8">
-          <div className="relative">
-            <div 
-              className="w-20 h-20 rounded-3xl flex items-center justify-center shadow-2xl backdrop-blur-xl"
-              style={{
-                background: 'var(--color-gradient)',
-                boxShadow: 'var(--color-shadowHeavy)'
-              }}
-            >
-              <MessageCircle className="w-10 h-10 text-white" />
-            </div>
-            <div className="absolute -inset-1 rounded-3xl opacity-20 blur-xl" style={{background: 'var(--color-gradient)'}}></div>
+        <div className="flex justify-center">
+          <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-lg">
+            <MessageCircle className="w-8 h-8 text-white" />
           </div>
         </div>
         
-        <div className="text-center mb-8">
-          <h2 className="text-4xl font-bold tracking-tight gradient-text mb-3">
-            {isLogin ? 'Welcome back' : 'Join ChatApp'}
-          </h2>
-          <p className="text-lg" style={{color: 'var(--color-textSecondary)'}}>
-            {isLogin ? "Don't have an account? " : 'Already have an account? '}
-            <button
-              type="button"
-              onClick={() => setIsLogin(!isLogin)}
-              className="font-semibold transition-colors hover:opacity-80"
-              style={{color: 'var(--color-accent)'}}
-            >
-              {isLogin ? 'Sign up' : 'Sign in'}
-            </button>
-          </p>
-        </div>
+        <h2 className="mt-6 text-center text-3xl font-bold tracking-tight text-gray-900">
+          {isLogin ? 'Welcome back' : 'Create your account'}
+        </h2>
+        <p className="mt-2 text-center text-sm text-gray-600">
+          {isLogin ? "Don't have an account? " : 'Already have an account? '}
+          <button
+            type="button"
+            onClick={() => setIsLogin(!isLogin)}
+            className="font-medium text-emerald-600 hover:text-emerald-500 transition-colors"
+          >
+            {isLogin ? 'Sign up' : 'Sign in'}
+          </button>
+        </p>
       </div>
 
-      <div className="sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <div className="card-primary p-8">
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white py-8 px-4 shadow-xl sm:rounded-2xl sm:px-10 border border-gray-100">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {!isLogin && (
               <div>
-                <label htmlFor="name" className="block text-sm font-semibold mb-2" style={{color: 'var(--color-textPrimary)'}}>
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700">
                   Full Name
                 </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <User className="h-5 w-5" style={{color: 'var(--color-textMuted)'}} />
+                <div className="mt-1 relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <User className="h-5 w-5 text-gray-400" />
                   </div>
                   <input
                     id="name"
@@ -121,7 +90,7 @@ const AuthScreen = () => {
                     required={!isLogin}
                     value={formData.name}
                     onChange={handleInputChange}
-                    className="input-primary w-full pl-12 pr-4 py-4"
+                    className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors sm:text-sm"
                     placeholder="Enter your full name"
                   />
                 </div>
@@ -129,12 +98,12 @@ const AuthScreen = () => {
             )}
 
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold mb-2" style={{color: 'var(--color-textPrimary)'}}>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
                 Email Address
               </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5" style={{color: 'var(--color-textMuted)'}} />
+              <div className="mt-1 relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Mail className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
                   id="email"
@@ -144,19 +113,19 @@ const AuthScreen = () => {
                   required
                   value={formData.email}
                   onChange={handleInputChange}
-                  className="input-primary w-full pl-12 pr-4 py-4"
+                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors sm:text-sm"
                   placeholder="Enter your email"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-semibold mb-2" style={{color: 'var(--color-textPrimary)'}}>
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                 Password
               </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5" style={{color: 'var(--color-textMuted)'}} />
+              <div className="mt-1 relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Lock className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
                   id="password"
@@ -166,43 +135,38 @@ const AuthScreen = () => {
                   required
                   value={formData.password}
                   onChange={handleInputChange}
-                  className="input-primary w-full pl-12 pr-12 py-4"
+                  className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors sm:text-sm"
                   placeholder="Enter your password"
                   minLength={6}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center transition-colors"
-                  style={{color: 'var(--color-textMuted)'}}
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-5 w-5 hover:opacity-70" />
+                    <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
                   ) : (
-                    <Eye className="h-5 w-5 hover:opacity-70" />
+                    <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
                   )}
                 </button>
               </div>
               {!isLogin && (
-                <p className="mt-2 text-xs" style={{color: 'var(--color-textMuted)'}}>
+                <p className="mt-2 text-xs text-gray-500">
                   Password must be at least 6 characters long
                 </p>
               )}
             </div>
 
-            <div className="pt-4">
+            <div>
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-primary w-full py-4 text-base font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105"
               >
                 {loading ? (
-                  <div className="flex items-center justify-center space-x-2">
-                    <div className="loading-dots">
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
                     <span>{isLogin ? 'Signing in...' : 'Creating account...'}</span>
                   </div>
                 ) : (
@@ -213,30 +177,22 @@ const AuthScreen = () => {
           </form>
 
           {/* Features Preview */}
-          <div className="mt-8 pt-6" style={{borderTop: '1px solid var(--color-border)'}}>
-            <p className="text-center text-xs mb-4" style={{color: 'var(--color-textMuted)'}}>What you'll get:</p>
-            <div className="grid grid-cols-2 gap-6">
+          <div className="mt-8 pt-6 border-t border-gray-200">
+            <p className="text-center text-xs text-gray-500 mb-4">What you'll get:</p>
+            <div className="grid grid-cols-2 gap-4">
               <div className="text-center">
-                <div 
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3"
-                  style={{background: 'var(--color-surface)', border: '1px solid var(--color-border)'}}
-                >
-                  <MessageCircle className="w-6 h-6" style={{color: 'var(--color-accent)'}} />
+                <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                  <MessageCircle className="w-4 h-4 text-emerald-600" />
                 </div>
-                <p className="text-sm font-medium" style={{color: 'var(--color-textPrimary)'}}>Instant Messages</p>
-                <p className="text-xs" style={{color: 'var(--color-textMuted)'}}>Real-time chat</p>
+                <p className="text-xs text-gray-600">Instant Messages</p>
               </div>
               <div className="text-center">
-                <div 
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3"
-                  style={{background: 'var(--color-surface)', border: '1px solid var(--color-border)'}}
-                >
-                  <svg className="w-6 h-6" style={{color: 'var(--color-accentLight)'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                  <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <p className="text-sm font-medium" style={{color: 'var(--color-textPrimary)'}}>Video Calls</p>
-                <p className="text-xs" style={{color: 'var(--color-textMuted)'}}>HD quality</p>
+                <p className="text-xs text-gray-600">Video Calls</p>
               </div>
             </div>
           </div>
