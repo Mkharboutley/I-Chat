@@ -655,11 +655,14 @@ async def respond_to_call(
             active_calls[call_session.channel_name] = call_dict
             
             # Generate tokens for both users
+            from_user_uid = abs(hash(invitation["from_user_id"])) % (2**31)
+            to_user_uid = abs(hash(current_user.id)) % (2**31)
+            
             from_user_token = RtcTokenBuilder.buildTokenWithUid(
                 AGORA_APP_ID,
                 AGORA_APP_CERTIFICATE,
                 invitation["channel_name"],
-                int(invitation["from_user_id"]),
+                from_user_uid,
                 1,  # Host role
                 int((datetime.utcnow() + timedelta(hours=1)).timestamp())
             )
@@ -668,7 +671,7 @@ async def respond_to_call(
                 AGORA_APP_ID,
                 AGORA_APP_CERTIFICATE,
                 invitation["channel_name"],
-                int(current_user.id),
+                to_user_uid,
                 1,  # Host role
                 int((datetime.utcnow() + timedelta(hours=1)).timestamp())
             )
