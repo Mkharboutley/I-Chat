@@ -90,7 +90,7 @@ class CommunicationAppTester:
             200,
             data={
                 "name": "Jane Smith",
-                "email": "jane@example.com",
+                "email": f"jane{timestamp}@example.com",
                 "password": "password123"
             }
         )
