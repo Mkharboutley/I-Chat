@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 import { toast } from 'sonner';
-import { Eye, EyeOff, Mail, User, Lock, MessageCircle, Moon, Sun } from 'lucide-react';
+import { Eye, EyeOff, Mail, User, Lock, MessageCircle } from 'lucide-react';
 
 const AuthScreen = () => {
   const { login, register } = useAuth();
