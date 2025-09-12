@@ -621,7 +621,7 @@ async def get_call_invitations(current_user: User = Depends(get_current_user)):
 @api_router.post("/respond-to-call/{invitation_id}")
 async def respond_to_call(
     invitation_id: str,
-    response: str,  # "accept" or "decline"
+    response: str,  # "accept" or "decline" - now as query parameter
     current_user: User = Depends(get_current_user)
 ):
     try:
