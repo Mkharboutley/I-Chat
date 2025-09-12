@@ -69,13 +69,24 @@ const HomeScreen = () => {
 
   const handleStartChat = async (contactId) => {
     try {
+      setSearchLoading(true);
       const chatId = await createChat(contactId);
       await addContact(contactId);
+      
+      // Close modal and clear search
       setShowNewChatModal(false);
       setSearchQuery('');
-      navigate(`/chat/${chatId}`);
+      setSearchResults([]);
+      
+      // Small delay to ensure modal is closed
+      setTimeout(() => {
+        navigate(`/chat/${chatId}`);
+      }, 100);
+      
     } catch (error) {
       toast.error('Failed to start chat');
+    } finally {
+      setSearchLoading(false);
     }
   };
 
