@@ -53,8 +53,118 @@ const ChatScreen = () => {
   useEffect(() => {
     if (chatId) {
       fetchMessages(chatId);
+      
+      // Start polling for call invitations
+      startCallPolling();
     }
+    
+    return () => {
+      if (callPollInterval.current) {
+        clearInterval(callPollInterval.current);
+      }
+    };
   }, [chatId, fetchMessages]);
+
+  // Poll for incoming call invitations
+  const startCallPolling = () => {
+    const pollForCalls = async () => {
+      try {
+        const response = await axios.get(`${API}/call-invitations`);
+        const invitations = response.data;
+        
+        // Find pending invitations
+        const pendingInvitation = invitations.find(inv => inv.status === 'pending');
+        if (pendingInvitation && !incomingCall) {
+          setIncomingCall(pendingInvitation);
+        }
+      } catch (error) {
+        console.error('Error polling for calls:', error);
+      }
+    };
+    
+    pollForCalls(); // Initial check
+    callPollInterval.current = setInterval(pollForCalls, 2000); // Poll every 2 seconds
+  };
+
+  // Start video call
+  const startVideoCall = async () => {
+    if (!currentChat?.other_user) {
+      toast.error('Cannot start call');
+      return;
+    }
+    
+    setCallLoading(true);
+    
+    try {
+      const response = await axios.post(`${API}/invite-to-call`, {
+        to_user_id: currentChat.other_user.id,
+        call_type: 'video'
+      });
+      
+      toast.success('Video call invitation sent');
+      
+      // Navigate to video call screen
+      navigate(`/video-call/${response.data.channel_name}`);
+      
+    } catch (error) {
+      console.error('Failed to start video call:', error);
+      toast.error('Failed to start video call');
+    } finally {
+      setCallLoading(false);
+    }
+  };
+
+  // Start audio call
+  const startAudioCall = async () => {
+    if (!currentChat?.other_user) {
+      toast.error('Cannot start call');
+      return;
+    }
+    
+    setCallLoading(true);
+    
+    try {
+      const response = await axios.post(`${API}/invite-to-call`, {
+        to_user_id: currentChat.other_user.id,
+        call_type: 'audio'
+      });
+      
+      toast.success('Audio call invitation sent');
+      
+      // Navigate to video call screen (works for audio too)
+      navigate(`/video-call/${response.data.channel_name}`);
+      
+    } catch (error) {
+      console.error('Failed to start audio call:', error);
+      toast.error('Failed to start audio call');
+    } finally {
+      setCallLoading(false);
+    }
+  };
+
+  // Handle incoming call invitation
+  const handleCallInvitation = async (accept) => {
+    if (!incomingCall) return;
+    
+    try {
+      const response = await axios.post(`${API}/respond-to-call/${incomingCall.id}`, null, {
+        params: { response: accept ? 'accept' : 'decline' }
+      });
+      
+      if (accept && response.data.status === 'accepted') {
+        toast.success('Call accepted');
+        navigate(`/video-call/${response.data.channel_name}`);
+      } else {
+        toast.success('Call declined');
+      }
+      
+      setIncomingCall(null);
+      
+    } catch (error) {
+      console.error('Failed to respond to call:', error);
+      toast.error('Failed to respond to call');
+    }
+  };
 
   useEffect(() => {
     scrollToBottom();
