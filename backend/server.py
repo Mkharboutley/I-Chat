@@ -717,11 +717,12 @@ async def join_call(
             )
         
         # Generate token for user
+        user_uid = abs(hash(current_user.id)) % (2**31)
         token = RtcTokenBuilder.buildTokenWithUid(
             AGORA_APP_ID,
             AGORA_APP_CERTIFICATE,
             request.channel_name,
-            int(current_user.id),
+            user_uid,
             1,  # Host role
             int((datetime.utcnow() + timedelta(hours=1)).timestamp())
         )
