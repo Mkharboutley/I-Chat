@@ -33,14 +33,19 @@ const ChatScreen = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { chats, messages, fetchMessages, sendMessage, reactToMessage } = useChat();
+  const { isDark } = useTheme();
   
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [replyTo, setReplyTo] = useState(null);
+  const [incomingCall, setIncomingCall] = useState(null);
+  const [callLoading, setCallLoading] = useState(false);
+  
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const callPollInterval = useRef(null);
 
   const currentChat = chats.find(chat => chat.id === chatId);
   const chatMessages = messages[chatId] || [];
