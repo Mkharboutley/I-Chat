@@ -239,9 +239,20 @@ async def get_chats(current_user: User = Depends(get_current_user)):
     # Get participant details for each chat
     chat_list = []
     for chat in chats:
-        other_participant_id = next(p for p in chat["participants"] if p != current_user.id)
+        # Remove MongoDB ObjectId
+        if "_id" in chat:
+            del chat["_id"]
+            
+        other_participant_id = next((p for p in chat["participants"] if p != current_user.id), None)
+        if not other_participant_id:
+            continue
+            
         other_user = await db.users.find_one({"id": other_participant_id})
-        
+        if other_user:
+            # Remove MongoDB ObjectId from user data
+            if "_id" in other_user:
+                del other_user["_id"]
+            
         chat_preview = {
             **chat,
             "other_user": UserProfile(**other_user) if other_user else None
