@@ -17,7 +17,7 @@ class CommunicationAppTester:
         self.tests_passed = 0
         self.timestamp = datetime.now().strftime("%H%M%S")  # Store timestamp for consistent emails
 
-    def run_test(self, name, method, endpoint, expected_status, data=None, token=None):
+    def run_test(self, name, method, endpoint, expected_status, data=None, token=None, params=None):
         """Run a single API test"""
         url = f"{self.base_url}/{endpoint}"
         headers = {'Content-Type': 'application/json'}
@@ -29,9 +29,12 @@ class CommunicationAppTester:
         
         try:
             if method == 'GET':
-                response = requests.get(url, headers=headers, params=data)
+                response = requests.get(url, headers=headers, params=params or data)
             elif method == 'POST':
-                response = requests.post(url, json=data, headers=headers)
+                if params:
+                    response = requests.post(url, headers=headers, params=params, json=data)
+                else:
+                    response = requests.post(url, json=data, headers=headers)
             elif method == 'PUT':
                 response = requests.put(url, json=data, headers=headers)
             elif method == 'DELETE':
