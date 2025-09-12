@@ -313,7 +313,7 @@ class CommunicationAppTester:
             "POST",
             "contacts",
             200,
-            data={"contact_id": self.user2_id},
+            params={"contact_id": self.user2_id},
             token=self.token1
         )
         
